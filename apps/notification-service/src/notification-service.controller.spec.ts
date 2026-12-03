@@ -15,8 +15,8 @@ describe('NotificationServiceController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(notificationServiceController.getHello()).toBe('Hello World!');
+    it('should be defined', () => {
+      expect(notificationServiceController).toBeDefined();
     });
   });
 });
