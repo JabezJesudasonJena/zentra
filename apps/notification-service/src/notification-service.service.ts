@@ -15,11 +15,11 @@ export class NotificationServiceService {
   ){
     this.Logger.log(`Sending welcome email to user ${data.userId} with email ${data.email}`);
     const html = `
-      <h1>Welcome to EventFlowApp, ${data.name}!</h1>
+      <h1>Welcome to Zentra, ${data.name}!</h1>
       <p>We're excited to have you on board. Get ready to explore and enjoy our platform!</p>
-      <p>Best regards,<br/>The EventFlowApp Team</p>
+      <p>Best regards,<br/>The Zentra Team</p>
     `
-    await this.emailService.sendEmail(data.email, 'Welcome to EventFlowApp', html);
+    await this.emailService.sendEmail(data.email, 'Welcome to Zentra', html);
     
   }
 
@@ -38,7 +38,7 @@ export class NotificationServiceService {
         <li><strong>Total Price:</strong> $${data.totalPrice.toFixed(2)}</li>
       </ul>
       <p>Please keep this email for your records. We look forward to seeing you at the event!</p>
-      <p>Best regards,<br/>The EventFlowApp Team</p>
+      <p>Best regards,<br/>The Zentra Team</p>
     `
     await this.emailService.sendEmail(data.email || 'default@example.com', 'Your Ticket Purchase Confirmation', html);
   }

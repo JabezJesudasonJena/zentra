@@ -1,4 +1,4 @@
-import {Controller, Get, Param, Post, Body, Inject, UseGuards, Request} from '@nestjs/common';
+import {Controller, Get, Param, Post, Body, UseGuards, Request} from '@nestjs/common';
 import {AuthGuard} from '@nestjs/passport';
 import {TicketsServiceService} from './ticket.service.js';
 import {PurchaseTicketDto} from '@app/common/dto/purchase-ticket.dto.js';

@@ -4,19 +4,19 @@ services:
   # zookeeper and kafka services
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
-    container_name: eventflow-zookeeper
+    container_name: zentro-zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
     ports:
       - "2181:2181"
     volumes:
-      - eventflow-zookeeper-data:/var/lib/zookeeper/data
-      - eventflow-zookeeper-logs:/var/lib/zookeeper/log
+      - zentro-zookeeper-data:/var/lib/zookeeper/data
+      - zentro-zookeeper-logs:/var/lib/zookeeper/log
 
   kafka: 
     image: confluentinc/cp-kafka:7.5.0
-    container_name: eventflow-kafka
+    container_name: zentro-kafka
     depends_on:
       - zookeeper
     ports:
@@ -34,54 +34,54 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
     volumes:
-      - eventflow-kafka-data:/var/lib/kafka/data
+      - zentro-kafka-data:/var/lib/kafka/data
   
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: eventflow-kafka-ui
+    container_name: zentro-kafka-ui
     depends_on:
       - kafka
     ports:
       - "8080:8080"
     environment:
-      KAFKA_CLUSTERS_0_NAME: eventflow
+      KAFKA_CLUSTERS_0_NAME: zentro
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
       KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
 
   # PostgreSQL service
   postgres:
     image: postgres:16-alpine
-    container_name: eventflow-postgres
+    container_name: zentro-postgres
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: eventflow
-      POSTGRES_PASSWORD: eventflow_password
-      POSTGRES_DB: eventflow
+      POSTGRES_USER: zentro
+      POSTGRES_PASSWORD: zentro_password
+      POSTGRES_DB: zentro
     volumes:
-      - eventflow-postgres-data:/var/lib/postgresql/data
+      - zentro-postgres-data:/var/lib/postgresql/data
 
   # Redis service
   redis:
     image: redis:7-alpine
-    container_name: eventflow-redis
+    container_name: zentro-redis
     ports:
       - "6379:6379"
     volumes:
-      - eventflow-redis-data:/data
+      - zentro-redis-data:/data
   
 
   # Development tools
   mailhog:
     image: mailhog/mailhog:latest
-    container_name: eventflow-mailhog
+    container_name: zentro-mailhog
     ports:
       - "8025:8025"
       - "1025:1025"
 
 volumes:
-  eventflow-zookeeper-data:
-  eventflow-zookeeper-logs:
-  eventflow-kafka-data:
-  eventflow-postgres-data:
-  eventflow-redis-data:
+  zentro-zookeeper-data:
+  zentro-zookeeper-logs:
+  zentro-kafka-data:
+  zentro-postgres-data:
+  zentro-redis-data:

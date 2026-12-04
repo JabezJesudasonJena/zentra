@@ -1,8 +1,8 @@
-# Zentro
+# zentra
 
 **An event-driven Event Registration Platform built on a NestJS microservices architecture.**
 
-Zentro separates authentication, event lifecycle management, ticket inventory/check-in, and email notifications into decoupled NestJS services behind a unified HTTP API Gateway. Synchronous client requests are routed over HTTP, while domain events flow asynchronously through Apache Kafka to trigger downstream workflows such as email delivery.
+zentra separates authentication, event lifecycle management, ticket inventory/check-in, and email notifications into decoupled NestJS services behind a unified HTTP API Gateway. Synchronous client requests are routed over HTTP, while domain events flow asynchronously through Apache Kafka to trigger downstream workflows such as email delivery.
 
 ---
 
@@ -58,7 +58,7 @@ Zentro separates authentication, event lifecycle management, ticket inventory/ch
 
 ## Architecture Overview
 
-Zentro follows a **NestJS monorepo microservices architecture** (`nest-cli.json`) composed of five runnable applications (`apps/`) and three shared libraries (`libs/`).
+zentra follows a **NestJS monorepo microservices architecture** (`nest-cli.json`) composed of five runnable applications (`apps/`) and three shared libraries (`libs/`).
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ flowchart LR
 ## Project Structure
 
 ```text
-eventflow-app/
+zentra/
 ├── apps/
 │   ├── api-gateway/              # HTTP gateway (port 3000), JWT strategy, proxy modules
 │   │   ├── src/
@@ -168,7 +168,7 @@ The codebase reads environment variables directly via `process.env` with local d
 
 | Variable | Purpose | Default Fallback in Code | Used By |
 | :--- | :--- | :--- | :--- |
-| `DATABASE_URL` | PostgreSQL connection string for Drizzle ORM and `drizzle-kit` | `postgresql://eventflow:eventflow_password@localhost:5432/eventflow?schema=public` | `libs/database`, `drizzle.config.ts` |
+| `DATABASE_URL` | PostgreSQL connection string for Drizzle ORM and `drizzle-kit` | `postgresql://zentra:zentra_password@localhost:5432/zentra?schema=public` | `libs/database`, `drizzle.config.ts` |
 | `JWT_SECRET` | Secret key used to sign and verify JWT bearer tokens | `secret` | `api-gateway`, `auth-service` |
 | `KAFKA_BROKER` | Kafka bootstrap broker address | `localhost:9093` | `libs/kafka` (`auth-service`, `events-service`, `tickets-service`, `notification-service`) |
 | `SMTP_HOST` | SMTP server hostname for Nodemailer | `localhost` | `notification-service` (`EmailService`) |
@@ -178,7 +178,7 @@ The codebase reads environment variables directly via `process.env` with local d
 
 ```env
 # PostgreSQL (matches docker-compose.yaml defaults)
-DATABASE_URL=postgresql://eventflow:eventflow_password@localhost:5432/eventflow?schema=public
+DATABASE_URL=postgresql://zentra:zentra_password@localhost:5432/zentra?schema=public
 
 # Authentication (replace with a strong secret outside local development)
 JWT_SECRET=replace-with-a-secure-jwt-secret
@@ -198,8 +198,8 @@ SMTP_PORT=1025
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/jabezJesudasonJena/zentro.git
-cd zentro
+git clone https://github.com/jabezJesudasonJena/zentra.git
+cd zentra
 ```
 
 ### 2. Install Dependencies
@@ -406,7 +406,7 @@ curl http://localhost:3000/events
 [
   {
     "id": "7b9a8c10-1234-4abc-9def-0123456789ab",
-    "title": "Zentro Tech Summit",
+    "title": "zentra Tech Summit",
     "description": "Annual backend engineering conference",
     "date": "2026-10-15T09:00:00.000Z",
     "location": "San Francisco, CA",
@@ -467,7 +467,7 @@ curl -X POST http://localhost:3000/events \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Zentro Tech Summit",
+    "title": "zentra Tech Summit",
     "description": "Annual backend engineering conference",
     "date": "2026-10-15T09:00:00.000Z",
     "location": "San Francisco, CA",
@@ -557,7 +557,7 @@ curl -X POST http://localhost:3000/tickets/purchase \
   "ticket": {
     "id": "a1b2c3d4-e5f6-4789-abcd-0123456789ef",
     "ticketCode": "A1B2C3D4E5F6",
-    "eventTitle": "Zentro Tech Summit",
+    "eventTitle": "zentra Tech Summit",
     "quantity": 2,
     "status": "CONFIRMED",
     "purchasedAt": "2026-09-02T14:20:00.000Z"
@@ -583,7 +583,7 @@ curl http://localhost:3000/tickets/mytickets \
   {
     "ticketId": "a1b2c3d4-e5f6-4789-abcd-0123456789ef",
     "ticketCode": "A1B2C3D4E5F6",
-    "eventTitle": "Zentro Tech Summit",
+    "eventTitle": "zentra Tech Summit",
     "quantity": 2,
     "totalPrice": 100,
     "status": "CONFIRMED",
@@ -614,7 +614,7 @@ curl http://localhost:3000/tickets/a1b2c3d4-e5f6-4789-abcd-0123456789ef \
   "ticketCode": "A1B2C3D4E5F6",
   "userId": "550e8400-e29b-41d4-a716-446655440000",
   "eventId": "7b9a8c10-1234-4abc-9def-0123456789ab",
-  "eventTitle": "Zentro Tech Summit",
+  "eventTitle": "zentra Tech Summit",
   "quantity": 2,
   "totalPrice": 100,
   "status": "CONFIRMED",
@@ -708,7 +708,7 @@ curl http://localhost:3005/health
 
 ## Database Design
 
-Zentro uses a shared **PostgreSQL 16** database accessed via **Drizzle ORM** (`libs/database/src/schema/`).
+zentra uses a shared **PostgreSQL 16** database accessed via **Drizzle ORM** (`libs/database/src/schema/`).
 
 ### Schema Overview
 
@@ -771,7 +771,7 @@ sequenceDiagram
     actor User
     participant GW as api-gateway (:3000)
     participant Auth as auth-service (:3001)
-    participant DB as PostgreSQL
+    participant DB as PostgresSQL
     participant Kafka as Kafka (user.registered)
     participant Notif as notification-service (:3005)
     participant SMTP as MailHog (:1025)
@@ -838,12 +838,12 @@ sequenceDiagram
 
 | Container Name | Image | Exposed Ports | Purpose |
 | :--- | :--- | :--- | :--- |
-| `eventflow-zookeeper` | `confluentinc/cp-zookeeper:7.5.0` | `2181` | Kafka broker coordination |
-| `eventflow-kafka` | `confluentinc/cp-kafka:7.5.0` | `9093` (host), `29092` (internal) | Event streaming broker (`PLAINTEXT_HOST://localhost:9093`) |
-| `eventflow-kafka-ui` | `provectuslabs/kafka-ui:latest` | `8080` | Web UI for inspecting Kafka topics, messages, and consumer groups (`http://localhost:8080`) |
-| `eventflow-postgres` | `postgres:16-alpine` | `5432` | Primary relational database (`user: eventflow`, `db: eventflow`) |
-| `eventflow-redis` | `redis:7-alpine` | `6379` | Redis instance (provisioned for future caching/state needs) |
-| `eventflow-mailhog` | `mailhog/mailhog:latest` | `1025` (SMTP), `8025` (Web UI) | Local SMTP catch-all server and email viewer (`http://localhost:8025`) |
+| `zentra-zookeeper` | `confluentinc/cp-zookeeper:7.5.0` | `2181` | Kafka broker coordination |
+| `zentra-kafka` | `confluentinc/cp-kafka:7.5.0` | `9093` (host), `29092` (internal) | Event streaming broker (`PLAINTEXT_HOST://localhost:9093`) |
+| `zentra-kafka-ui` | `provectuslabs/kafka-ui:latest` | `8080` | Web UI for inspecting Kafka topics, messages, and consumer groups (`http://localhost:8080`) |
+| `zentra-postgres` | `postgres:16-alpine` | `5432` | Primary relational database (`user: zentra`, `db: zentra`) |
+| `zentra-redis` | `redis:7-alpine` | `6379` | Redis instance (provisioned for future caching/state needs) |
+| `zentra-mailhog` | `mailhog/mailhog:latest` | `1025` (SMTP), `8025` (Web UI) | Local SMTP catch-all server and email viewer (`http://localhost:8025`) |
 
 Useful Docker Compose commands:
 

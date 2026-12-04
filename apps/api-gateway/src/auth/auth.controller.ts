@@ -1,7 +1,6 @@
 import { Controller, Post, Body, Get, Headers } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto, RegisterDto } from '@app/common/dto/index.js';
-import { Query } from 'pg';
 
 @Controller('auth')
 export class AuthController {

@@ -22,7 +22,7 @@ export class EmailService implements OnModuleInit {
     async sendEmail(to: string, subject: string, html: string) : Promise<void> {
         try {
             await this.transporter.sendMail({
-                from: '"EventFlowApp" <noreply@eventflowapp.com>',
+                from: '"Zentra" <noreply@zentra.com>',
                 to,
                 subject,
                 html

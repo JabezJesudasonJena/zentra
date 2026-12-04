@@ -11,7 +11,7 @@ export class DatabaseService implements OnModuleDestroy {
     public db: NodePgDatabase<typeof schema>;
 
     constructor() {
-        const connectionString = process.env.DATABASE_URL || "postgresql://eventflow:eventflow_password@localhost:5432/eventflow?schema=public";
+        const connectionString = process.env.DATABASE_URL || "postgresql://zentro:zentro_password@localhost:5432/zentro?schema=public";
         this.pool = new Pool({ connectionString });
         this.db = drizzle(this.pool, { schema });
 
